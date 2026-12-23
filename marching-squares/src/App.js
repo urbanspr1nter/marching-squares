@@ -387,9 +387,7 @@ function LinearInterpolation() {
             <code>
               {`
 export function getT(f1, f2, isovalue) {
-  const v2 = Math.max(f2.v, f1.v);
-  const v1 = Math.min(f2.v, f1.v);
-  return (isovalue - v1) / (v2 - v1);
+  return (isovalue - f1.v) / (f2.v - f1.v);
 }
               `}
             </code>
