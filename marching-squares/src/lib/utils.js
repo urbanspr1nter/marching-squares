@@ -35,9 +35,9 @@ export function getCase(values) {
 }
 
 export function getT(f1, f2, isovalue) {
-    const v2 = Math.max(f2.v, f1.v);
-    const v1 = Math.min(f2.v, f1.v);
-    return (isovalue - v1) / (v2 - v1);
+    // t is measured from f1 toward f2 (signed), so the caller can
+    // interpolate over the same corner pair it passed here.
+    return (isovalue - f1.v) / (f2.v - f1.v);
 }
 
 function getEndpointByInterpolation(p0, p1, t) {
